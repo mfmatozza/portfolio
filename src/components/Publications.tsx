@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { ExternalLink, FileText } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export const Publications = () => {
@@ -6,6 +6,17 @@ export const Publications = () => {
   const it = lang === "it";
 
   const publications = [
+    {
+      title: "Forecasting and Certifying Interference Between Concurrent Generative Agents",
+      role: it ? "Autore · Preprint" : "Author · Preprint",
+      period: it ? "Dicembre 2026" : "December 2026",
+      description: it
+        ? "Come capire in anticipo quando agenti AI che lavorano in parallelo sullo stesso codice romperanno l'uno il lavoro dell'altro. Il metodo prevede quali file modificherà ogni agente, dà un punteggio di rischio a ogni coppia e lancia allarmi con un tasso di falsi allarmi (FDR) garantito. Testato su 34.934 sessioni pubbliche di agenti di programmazione."
+        : "How to tell in advance when AI agents working in parallel on the same codebase will break each other's work. The method forecasts which files each agent will change, scores the risk for each pair, and raises alarms with a guaranteed false discovery rate. Tested on 34,934 public coding agent runs.",
+      tags: it ? ["Sistemi multi-agente", "Predizione conforme", "Agenti LLM"] : ["Multi-agent systems", "Conformal prediction", "LLM agents"],
+      pdf: "/documents/forecasting-certifying-interference.pdf",
+      doi: "https://doi.org/10.5281/zenodo.25090173",
+    },
     {
       title: it ? "Campionamento MCMC per un Modello di Ising 2D" : "MCMC Sampling for a 2D Ising Model",
       role: it ? "Sviluppatore" : "Developer",
@@ -64,6 +75,17 @@ export const Publications = () => {
                   <FileText className="w-3.5 h-3.5" />
                   <span>{it ? "Vedi PDF" : "View PDF"}</span>
                 </a>
+                {"doi" in publication && publication.doi && (
+                  <a
+                    href={publication.doi}
+                    target="_blank"
+                    rel="noopener"
+                    className="ml-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>DOI</span>
+                  </a>
+                )}
               </div>
             </article>
           ))}

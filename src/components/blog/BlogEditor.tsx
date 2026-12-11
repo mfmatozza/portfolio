@@ -5,7 +5,7 @@ import Image from "@tiptap/extension-image";
 import { useEffect, useRef } from "react";
 import {
   Bold, Italic, Strikethrough, Heading2, Heading3, List, ListOrdered, Quote, Code2,
-  Link2, Unlink, ImagePlus, Sparkles, Eraser, Minus,
+  Link2, Unlink, ImagePlus, FileText, Sparkles, Eraser, Minus,
 } from "lucide-react";
 import { EffectMark, EFFECTS } from "@/lib/effectMark";
 import { uploadImage } from "@/lib/blog";
@@ -27,6 +27,7 @@ const Btn = ({ on, active, title, children }: { on: () => void; active?: boolean
 
 const Toolbar = ({ editor }: { editor: Editor }) => {
   const fileRef = useRef<HTMLInputElement>(null);
+  const pdfRef = useRef<HTMLInputElement>(null);
   const c = () => editor.chain().focus();
 
   const setLink = () => {
@@ -52,6 +53,18 @@ const Toolbar = ({ editor }: { editor: Editor }) => {
     }
   };
 
+  const onPdf = async (f?: File) => {
+    if (!f) return;
+    try {
+      toast.loading("Uploading PDF…", { id: "pdf" });
+      const url = await uploadImage(f);
+      c().insertContent(`<p><a href="${url}" target="_blank" rel="dofollow">View PDF</a></p>`).run();
+      toast.success("PDF added", { id: "pdf" });
+    } catch (e: any) {
+      toast.error(e.message, { id: "pdf" });
+    }
+  };
+
   const i = "w-4 h-4";
   return (
     <div className="flex flex-wrap items-center gap-0.5 border-b border-border p-1.5 sticky top-0 bg-card z-10">
@@ -71,6 +84,8 @@ const Toolbar = ({ editor }: { editor: Editor }) => {
       <Btn title="Remove link" on={() => c().unsetLink().run()}><Unlink className={i} /></Btn>
       <Btn title="Insert image" on={() => fileRef.current?.click()}><ImagePlus className={i} /></Btn>
       <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { onImage(e.target.files?.[0]); e.target.value = ""; }} />
+      <Btn title="Attach PDF" on={() => pdfRef.current?.click()}><FileText className={i} /></Btn>
+      <input ref={pdfRef} type="file" accept="application/pdf" className="hidden" onChange={(e) => { onPdf(e.target.files?.[0]); e.target.value = ""; }} />
       <span className="w-px h-5 bg-border mx-1" />
       <Sparkles className="w-3.5 h-3.5 text-primary mx-1" />
       {EFFECTS.map((fx) => (
